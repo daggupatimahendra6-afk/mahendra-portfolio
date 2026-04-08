@@ -15,7 +15,27 @@ const App = () => {
       window.scrollTo(0, 0);
     };
     window.addEventListener("hashchange", onHashChange);
-    return () => window.removeEventListener("hashchange", onHashChange);
+
+    // Scroll Reveal Animation
+    const reveal = () => {
+      const reveals = document.querySelectorAll(".reveal");
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("active");
+            }
+          });
+        },
+        { threshold: 0.1 }
+      );
+      reveals.forEach((el) => observer.observe(el));
+    };
+    reveal();
+
+    return () => {
+      window.removeEventListener("hashchange", onHashChange);
+    };
   }, []);
 
   if (showResume) {

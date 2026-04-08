@@ -38,45 +38,29 @@ export const handleHeadRotation = (
   headBone: THREE.Object3D,
   mouseX: number,
   mouseY: number,
-  interpolationX: number,
-  interpolationY: number,
   lerp: (x: number, y: number, t: number) => number
 ) => {
   if (!headBone) return;
-  if (window.scrollY < 200) {
-    const maxRotation = Math.PI / 6;
-    headBone.rotation.y = lerp(
-      headBone.rotation.y,
-      mouseX * maxRotation,
-      interpolationY
-    );
-    let minRotationX = -0.3;
-    let maxRotationX = 0.4;
-    if (mouseY > minRotationX) {
-      if (mouseY < maxRotationX) {
-        headBone.rotation.x = lerp(
-          headBone.rotation.x,
-          -mouseY - 0.5 * maxRotation,
-          interpolationX
-        );
-      } else {
-        headBone.rotation.x = lerp(
-          headBone.rotation.x,
-          -maxRotation - 0.5 * maxRotation,
-          interpolationX
-        );
-      }
-    } else {
-      headBone.rotation.x = lerp(
-        headBone.rotation.x,
-        -minRotationX - 0.5 * maxRotation,
-        interpolationX
-      );
-    }
+
+  // Cinematic head movement range
+  const maxRotationY = Math.PI / 4; // 45 degrees
+  const maxRotationX = Math.PI / 8; // 22.5 degrees
+
+  // Determine target rotation based on scroll state
+  let targetX = 0;
+  let targetY = 0;
+
+  if (window.scrollY < 400) {
+    // Tracking active in hero section
+    targetY = mouseX * maxRotationY;
+    targetX = -mouseY * maxRotationX - 0.2; // Offset for better natural look
   } else {
-    if (window.innerWidth > 1024) {
-      headBone.rotation.x = lerp(headBone.rotation.x, -0.4, 0.03);
-      headBone.rotation.y = lerp(headBone.rotation.y, -0.3, 0.03);
-    }
+    // Look more forward/down during content scrolling
+    targetX = -0.3;
+    targetY = -0.2;
   }
+
+  // Smooth Interpolation
+  headBone.rotation.y = lerp(headBone.rotation.y, targetY, 0.05);
+  headBone.rotation.x = lerp(headBone.rotation.x, targetX, 0.05);
 };

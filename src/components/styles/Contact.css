@@ -1,116 +1,129 @@
 .contact-section {
-  margin: auto;
-  padding-bottom: 100px;
-  margin-top: 100px;
-  position: relative;
-  z-index: 2;
-  background-color: var(--backgroundColor);
+  padding: 100px 0;
+  background: var(--backgroundColor);
 }
-
-.contact-section h3 {
-  font-size: 60px;
-  font-weight: 400;
+.contact-container {
+  max-width: var(--cMaxWidth);
+  width: var(--cWidth);
+  margin: 0 auto;
+}
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  margin-top: 50px;
+}
+.contact-text {
+  font-size: 18px;
+  color: #aaa;
+  line-height: 1.6;
+  margin-bottom: 30px;
+}
+.contact-education {
+  margin-bottom: 40px;
+}
+.contact-education h4 {
+  font-size: 16px;
+  color: #fff;
+  margin-bottom: 10px;
   text-transform: uppercase;
-  margin: 0;
+  letter-spacing: 1px;
 }
-
-.contact-flex {
-  display: flex;
-  justify-content: space-between;
+.contact-education p {
+  color: #888;
+  font-size: 15px;
 }
-
-.contact-flex h4 {
-  font-weight: 500;
-  margin: 0;
-  opacity: 0.6;
+.resume-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--accentColor);
+  color: #0a0e17;
+  padding: 15px 30px;
+  border-radius: 50px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  font-size: 16px;
 }
-
-.contact-box {
+.resume-btn:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(94, 234, 212, 0.3);
+}
+.contact-links {
   display: flex;
   flex-direction: column;
+  gap: 20px;
 }
-
-.contact-flex p {
-  margin-top: 10px;
-  margin-bottom: 20px;
+.contact-card {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  background: rgba(255, 255, 255, 0.03);
+  padding: 20px;
+  border-radius: 15px;
+  text-decoration: none;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  transition: all 0.3s ease;
 }
-
-a.contact-social {
-  font-size: 25px;
-  border-bottom: 1px solid #ccc;
+.contact-card:hover {
+  border-color: var(--accentColor);
+  background: rgba(94, 234, 212, 0.05);
+  transform: translateX(10px);
 }
-
-.contact-box h2 {
-  font-weight: 400;
-  font-size: 23px;
-  margin: 0;
-}
-
-.contact-box h2>span {
+.contact-card-icon {
+  width: 50px;
+  height: 50px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
   color: var(--accentColor);
 }
-
-.contact-box h5 {
-  font-size: 20px;
+.contact-card-info span {
+  display: block;
+  font-size: 12px;
+  color: #777;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 4px;
+}
+.contact-card-info p {
+  font-size: 16px;
+  color: #fff;
   font-weight: 500;
-  line-height: 20px;
+}
+.footer-credits {
+  margin-top: 100px;
+  padding-top: 40px;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
   display: flex;
-  gap: 10px;
-  opacity: 0.5;
+  justify-content: space-between;
+  align-items: center;
+  color: #666;
+}
+.footer-credits span {
+  color: #aaa;
+  font-weight: 600;
+}
+.footer-copy {
+  display: flex;
+  align-items: center;
+  gap: 5px;
 }
 
-@media only screen and (max-width: 1600px) {
-  .contact-section h3 {
-    font-size: 50px;
-  }
-
-  .contact-box h2 {
-    font-size: 20px;
-  }
-
-  a.contact-social {
-    font-size: 22px;
+@media screen and (max-width: 1024px) {
+  .contact-grid {
+    grid-template-columns: 1fr;
+    gap: 50px;
   }
 }
-
-@media only screen and (max-width: 1300px) {
-  .contact-section h3 {
-    font-size: 40px;
-  }
-
-  .contact-box h2 {
-    font-size: 18px;
-  }
-
-  a.contact-social {
-    font-size: 20px;
-  }
-
-  .contact-flex p {
-    margin-top: 0px;
-  }
-}
-
-@media only screen and (max-width: 900px) {
-  .contact-flex {
+@media screen and (max-width: 600px) {
+  .footer-credits {
     flex-direction: column;
-    gap: 40px;
-  }
-
-  .contact-flex p {
-    margin-bottom: 0px;
-  }
-
-  .contact-flex h4 {
-    margin-top: 20px;
-  }
-
-  .contact-section {
-    margin-top: 50px;
-    padding-bottom: 50px;
-  }
-
-  .contact-container {
-    width: calc(100% - 25px);
+    gap: 20px;
+    text-align: center;
   }
 }

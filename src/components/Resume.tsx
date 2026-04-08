@@ -82,16 +82,6 @@ const Resume = ({ onBack }: ResumeProps) => {
         </div>
         
         <div className="resume-item">
-          <h4>💻 Vasota Lake Camping Web App</h4>
-          <div className="resume-subtitle">Java, Servlet, Hibernate ORM</div>
-          <ul className="resume-list">
-            <li>Built and deployed a dynamic web application tailored for real-world user interactions using core Java technologies.</li>
-            <li>Integrated seamless database modeling and connectivity using Hibernate ORM.</li>
-            <li>Engineered robust backend logic combined with a fluid user interface.</li>
-          </ul>
-        </div>
-
-        <div className="resume-item">
           <h4>💻 Logistics Backend Engine</h4>
           <div className="resume-subtitle">Core Java, HTML/CSS frontend</div>
           <ul className="resume-list">

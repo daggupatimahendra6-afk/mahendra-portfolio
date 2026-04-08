@@ -32,7 +32,7 @@ const Scene = () => {
         antialias: true,
       });
       renderer.setSize(container.width, container.height);
-      renderer.setPixelRatio(window.devicePixelRatio);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
       renderer.toneMappingExposure = 1;
       canvasDiv.current.appendChild(renderer.domElement);
@@ -75,46 +75,80 @@ const Scene = () => {
         }
       });
 
-      let mouse = { x: 0, y: 0 },
-        interpolation = { x: 0.1, y: 0.2 };
+      let mouse = { x: 0, y: 0 };
 
       const onMouseMove = (event: MouseEvent) => {
         handleMouseMove(event, (x, y) => (mouse = { x, y }));
       };
-      let debounce: number | undefined;
       const onTouchStart = (event: TouchEvent) => {
         const element = event.target as HTMLElement;
-        debounce = setTimeout(() => {
-          element?.addEventListener("touchmove", (e: TouchEvent) =>
-            handleTouchMove(e, (x, y) => (mouse = { x, y }))
-          );
-        }, 200);
+        element?.addEventListener("touchmove", (e: TouchEvent) =>
+          handleTouchMove(e, (x, y) => (mouse = { x, y }))
+        );
       };
 
       const onTouchEnd = () => {
-        handleTouchEnd((x, y, interpolationX, interpolationY) => {
+        handleTouchEnd((x, y) => {
           mouse = { x, y };
-          interpolation = { x: interpolationX, y: interpolationY };
         });
       };
 
-      document.addEventListener("mousemove", (event) => {
-        onMouseMove(event);
-      });
+      document.addEventListener("mousemove", onMouseMove);
       const landingDiv = document.getElementById("landingDiv");
       if (landingDiv) {
         landingDiv.addEventListener("touchstart", onTouchStart);
         landingDiv.addEventListener("touchend", onTouchEnd);
       }
+      // Particle System (Floating Orbs)
+      const particleCount = 100;
+      const particleGeometry = new THREE.SphereGeometry(0.1, 16, 16);
+      const particleMaterial = new THREE.MeshStandardMaterial({
+        color: "#5eead4",
+        emissive: "#5eead4",
+        emissiveIntensity: 2,
+        transparent: true,
+        opacity: 0.5,
+      });
+      const instancedMesh = new THREE.InstancedMesh(particleGeometry, particleMaterial, particleCount);
+      const dummy = new THREE.Object3D();
+      const particlesData: any[] = [];
+
+      for (let i = 0; i < particleCount; i++) {
+        const x = (Math.random() - 0.5) * 60;
+        const y = (Math.random() - 0.5) * 60;
+        const z = (Math.random() - 0.5) * 60;
+        dummy.position.set(x, y, z);
+        dummy.updateMatrix();
+        instancedMesh.setMatrixAt(i, dummy.matrix);
+        particlesData.push({
+          x, y, z,
+          speed: 0.02 + Math.random() * 0.05,
+          offset: Math.random() * 100,
+        });
+      }
+      scene.add(instancedMesh);
+
       const animate = () => {
         requestAnimationFrame(animate);
+        
+        // Update Particles
+        const time = clock.getElapsedTime();
+        particlesData.forEach((p, i) => {
+          dummy.position.set(
+            p.x + Math.sin(time + p.offset) * 2,
+            p.y + Math.cos(time + p.offset) * 2,
+            p.z + Math.sin(time * 0.5 + p.offset) * 2
+          );
+          dummy.updateMatrix();
+          instancedMesh.setMatrixAt(i, dummy.matrix);
+        });
+        instancedMesh.instanceMatrix.needsUpdate = true;
+
         if (headBone) {
           handleHeadRotation(
             headBone,
             mouse.x,
             mouse.y,
-            interpolation.x,
-            interpolation.y,
             THREE.MathUtils.lerp
           );
           light.setPointLight(screenLight);
@@ -127,7 +161,6 @@ const Scene = () => {
       };
       animate();
       return () => {
-        clearTimeout(debounce);
         scene.clear();
         renderer.dispose();
         window.removeEventListener("resize", () =>

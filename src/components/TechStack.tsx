@@ -26,9 +26,12 @@ const textures = imageUrls.map((url) => textureLoader.load(url));
 
 const sphereGeometry = new THREE.SphereGeometry(1, 28, 28);
 
-const spheres = [...Array(30)].map(() => ({
-  scale: [0.7, 1, 0.8, 1, 1][Math.floor(Math.random() * 5)],
-}));
+const spheres = [...Array(30)].map(() => {
+  const isMobile = window.innerWidth < 768;
+  return {
+    scale: [0.7, 1, 0.8, 1, 1][Math.floor(Math.random() * 5)] * (isMobile ? 0.6 : 1),
+  };
+});
 
 type SphereProps = {
   vec?: THREE.Vector3;
@@ -173,7 +176,12 @@ const TechStack = () => {
       <Canvas
         shadows
         gl={{ alpha: true, stencil: false, depth: false, antialias: false }}
-        camera={{ position: [0, 0, 20], fov: 32.5, near: 1, far: 100 }}
+        camera={{ 
+          position: [0, 0, window.innerWidth < 768 ? 25 : 20], 
+          fov: window.innerWidth < 768 ? 45 : 32.5, 
+          near: 1, 
+          far: 100 
+        }}
         onCreated={(state) => (state.gl.toneMappingExposure = 1.5)}
         className="tech-canvas"
       >

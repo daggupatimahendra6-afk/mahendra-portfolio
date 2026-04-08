@@ -1,0 +1,33 @@
+{
+  "hero": {
+    "hello": "Hello!",
+    "firstName": "Mahrendra",
+    "lastName": "Daggupati",
+    "role": "Java & Full Stack Developer",
+    "description": "Building robust applications and creative experiences with Java, JavaScript, & Modern Web Technologies.",
+    "ctas": [
+      { "text": "View Projects", "link": "#work", "primary": true },
+      { "text": "Contact Me", "link": "#contact", "primary": false }
+    ]
+  },
+  "animations": {
+    "avatar": {
+      "floatHeight": 14,
+      "duration": 4,
+      "ease": "power1.inOut"
+    },
+    "badges": {
+      "pulseScale": 1.04,
+      "pulseDuration": 3
+    },
+    "drift": {
+      "duration": 25
+    }
+  },
+  "skills": [
+    { "id": "java", "name": "Java", "color": "#f89820", "icon": "FaJava" },
+    { "id": "react", "name": "React", "color": "#61dbfb", "icon": "FaReact" },
+    { "id": "node", "name": "Node.js", "color": "#68a063", "icon": "FaNodeJs" },
+    { "id": "github", "name": "GitHub", "color": "#ffffff", "icon": "FaGithub" }
+  ]
+}

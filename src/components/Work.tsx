@@ -1,129 +1,75 @@
-import { useState, useCallback } from "react";
 import "./styles/Work.css";
 import WorkImage from "./WorkImage";
-import { MdArrowBack, MdArrowForward } from "react-icons/md";
+import { MdOpenInNew } from "react-icons/md";
+import { FaGithub } from "react-icons/fa6";
 
 const projects = [
   {
     title: "Medicare Intelligence",
-    category: "Desktop/Web Application (.NET)",
-    tools: "Patient Records, Appointments, C# CRUD Operations",
+    description: "A comprehensive hospital management system for patient onboarding, appointment scheduling, and automated billing. Improved record accessibility by 40%.",
+    tech: [".NET", "HTML", "CSS", "PostgreSQL"],
     image: "/images/hospital_management.png",
-    link: "#",
+    github: "https://github.com/Mahendra-Daggupati",
+    demo: "#",
   },
   {
-    title: "Java Web Application",
-    category: "Web Application (Servlet + Hibernate)",
-    tools: "Java, Servlets, Hibernate ORM, Frontend Interaction",
+    title: "Vasato Lake",
+    description: "Web application developed for environmental monitoring and data visualization, ensuring efficient data handling and user interaction.",
+    tech: ["JSP", "Servlet", "HTML", "CSS"],
     image: "/images/vasota_lake.png",
-    link: "#",
+    github: "https://github.com/Mahendra-Daggupati",
+    demo: "#",
+  },
+  {
+    title: "Portfolio 3D",
+    description: "A professional interactive 3D developer portfolio showcasing full-stack capabilities with a focus on Three.js and React. Created during my MCA coursework.",
+    tech: ["JSON", "React", "Three.js", "GSAP"],
+    image: "/images/Portfolio-3D.png",
+    github: "https://github.com/Mahendra-Daggupati",
+    demo: "#",
   },
 ];
 
 const Work = () => {
-  const [currentIndex, setCurrentIndex] = useState(0);
-  const [isAnimating, setIsAnimating] = useState(false);
-
-  const goToSlide = useCallback(
-    (index: number) => {
-      if (isAnimating) return;
-      setIsAnimating(true);
-      setCurrentIndex(index);
-      setTimeout(() => setIsAnimating(false), 500);
-    },
-    [isAnimating]
-  );
-
-  const goToPrev = useCallback(() => {
-    const newIndex =
-      currentIndex === 0 ? projects.length - 1 : currentIndex - 1;
-    goToSlide(newIndex);
-  }, [currentIndex, goToSlide]);
-
-  const goToNext = useCallback(() => {
-    const newIndex =
-      currentIndex === projects.length - 1 ? 0 : currentIndex + 1;
-    goToSlide(newIndex);
-  }, [currentIndex, goToSlide]);
-
   return (
-    <div className="work-section" id="work">
-      <div className="work-container section-container">
-        <h2>
-          My <span>Work</span>
+    <div className="work-section section-container" id="work">
+      <div className="work-container">
+        <h2 className="section-title">
+          Selected <span>Projects</span>
         </h2>
-
-        <div className="carousel-wrapper">
-          {/* Navigation Arrows */}
-          <button
-            className="carousel-arrow carousel-arrow-left"
-            onClick={goToPrev}
-            aria-label="Previous project"
-            data-cursor="disable"
-          >
-            <MdArrowBack />
-          </button>
-          <button
-            className="carousel-arrow carousel-arrow-right"
-            onClick={goToNext}
-            aria-label="Next project"
-            data-cursor="disable"
-          >
-            <MdArrowForward />
-          </button>
-
-          {/* Slides */}
-          <div className="carousel-track-container">
-            <div
-              className="carousel-track"
-              style={{
-                transform: `translateX(-${currentIndex * 100}%)`,
-              }}
-            >
-              {projects.map((project, index) => (
-                <div className="carousel-slide" key={index}>
-                  <div className="carousel-content">
-                    <div className="carousel-info">
-                      <div className="carousel-number">
-                        <h3>0{index + 1}</h3>
-                      </div>
-                      <div className="carousel-details">
-                        <h4>{project.title}</h4>
-                        <p className="carousel-category">
-                          {project.category}
-                        </p>
-                        <div className="carousel-tools">
-                          <span className="tools-label">Tools & Features</span>
-                          <p>{project.tools}</p>
-                        </div>
-                      </div>
-                    </div>
-                    <div className="carousel-image-wrapper">
-                      <WorkImage
-                        image={project.image}
-                        alt={project.title}
-                        link={project.link}
-                      />
-                    </div>
+        <div className="projects-grid">
+          {projects.map((project, index) => (
+            <div className="project-card" key={index}>
+              <div className="project-image">
+                <WorkImage
+                  image={project.image}
+                  alt={project.title}
+                  link={project.demo}
+                />
+              </div>
+              <div className="project-content">
+                <div className="project-header">
+                  <h3>{project.title}</h3>
+                  <div className="project-links">
+                    <a href={project.github} target="_blank" rel="noreferrer" title="GitHub Source">
+                      <FaGithub />
+                    </a>
+                    <a href={project.demo} target="_blank" rel="noreferrer" title="Live Demo">
+                      <MdOpenInNew />
+                    </a>
                   </div>
                 </div>
-              ))}
+                <p className="project-description">{project.description}</p>
+                <div className="project-tech">
+                  {project.tech.map((t, i) => (
+                    <span key={i} className="tech-pill">
+                      {t}
+                    </span>
+                  ))}
+                </div>
+              </div>
             </div>
-          </div>
-
-          {/* Dot Indicators */}
-          <div className="carousel-dots">
-            {projects.map((_, index) => (
-              <button
-                key={index}
-                className={`carousel-dot ${index === currentIndex ? "carousel-dot-active" : ""
-                  }`}
-                onClick={() => goToSlide(index)}
-                aria-label={`Go to project ${index + 1}`}
-                data-cursor="disable"
-              />
-            ))}
-          </div>
+          ))}
         </div>
       </div>
     </div>
